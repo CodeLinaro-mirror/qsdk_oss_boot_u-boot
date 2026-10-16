@@ -974,7 +974,13 @@ class Pack(object):
                             else:
                                 profile_suffix = "-" + memory_size
 
-                            UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+                            UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-" + ftype + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+                            if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
+                                print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
+                                UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+                            if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
+                                print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
+                                UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-" + ftype + "-ubinize" + MODE_APPEND + layout_name + ".cfg"
                             if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
                                 print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
                                 UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + ".cfg"
@@ -1143,7 +1149,13 @@ class Pack(object):
                     else:
                         profile_suffix = "-" + memory_size
 
-                    UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+                    UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-" + ftype + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+                    if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
+                        print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
+                        UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+                    if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
+                        print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
+                        UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-" + ftype + "-ubinize" + MODE_APPEND + layout_name + ".cfg"
                     if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
                         print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
                         UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + ".cfg"
@@ -1317,6 +1329,7 @@ class Pack(object):
             nand_type = "4k"
 
         ftype = self.flash_type
+        ret = 1
 
         print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, nand_type)
         if self.flash_type in ["nand", "nand-4k"]:
@@ -1345,13 +1358,19 @@ class Pack(object):
             else:
                 profile_suffix = "-" + memory_size
 
-            UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+            UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-" + ftype + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+            if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
+                print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
+                UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + profile_suffix + ".cfg"
+            if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
+                print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
+                UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-" + ftype + "-ubinize" + MODE_APPEND + layout_name + ".cfg"
             if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
                 print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found")
                 UBINIZE_SRC_CFG_NAME = SRC_DIR + "/" + ARCH_NAME + "/flash_partition/" + ARCH_NAME + "-ubinize" + MODE_APPEND + layout_name + ".cfg"
-                if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
-                    print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found", "so skipping ubi root generation")
-                    continue
+            if (os.path.isfile(UBINIZE_SRC_CFG_NAME) == False):
+                print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, "is not found", "so skipping ubi root generation")
+                continue
 
             print("#################", sys._getframe(0).f_code.co_name, sys._getframe(0).f_lineno, UBINIZE_SRC_CFG_NAME, nand_type)
 
